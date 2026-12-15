@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Runner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <div id="startScreen" class="screen active">
+        <h1>Maze Runner</h1>
+        <p class="intro">Collect every pellet and clear all three mazes.</p>
+        <ul class="instructions">
+          <li>Use W, A, S, D to move</li>
+          <li>Eat all pellets to finish each level</li>
+          <li>Avoid the ghosts or you will restart the level</li>
+          <li>Reach the end screen with your final score</li>
+        </ul>
+        <button id="startBtn" type="button">Start Game</button>
+      </div>
+
+      <div id="gameScreen" class="screen">
+        <h1>Maze Runner</h1>
+        <div class="hud">
+          <span>Level: <strong id="levelLabel">1</strong></span>
+          <span>Score: <strong id="score">0</strong></span>
+        </div>
+        <div id="board" aria-label="Maze game board"></div>
+        <p id="status">Collect all pellets!</p>
+      </div>
+
+      <div id="endScreen" class="screen">
+        <h2>All Levels Cleared!</h2>
+        <p class="final-label">Final Score</p>
+        <div id="finalScore">0</div>
+        <p id="bestScoreText">Best score: 0</p>
+        <button id="restartBtn" type="button">Play Again</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

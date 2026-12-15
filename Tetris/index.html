@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+  <title>Neon Blocks — Tetris</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Neon Blocks home"><span class="brand-mark" aria-hidden="true">▦</span> NEON<span>BLOCKS</span></a>
+      <div class="topbar-note"><span class="status-dot"></span> THE CLASSIC, REIMAGINED</div>
+    </header>
+
+    <section class="screen start-screen" id="start-screen" aria-labelledby="welcome-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE NOSTALGIA. A LOT OF NEON.</p>
+        <h1 id="welcome-title">Make your<br><span>move.</span></h1>
+        <p class="intro">Stack the pieces. Clear the lines. Stay in the game.</p>
+        <button class="primary-button" id="start-button" type="button">Start game <span aria-hidden="true">↗</span></button>
+        <p class="start-hint">No downloads. Just one more round.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="art-piece piece-one"><i></i><i></i><i></i><i></i></div>
+        <div class="art-piece piece-two"><i></i><i></i><i></i><i></i></div>
+        <div class="art-piece piece-three"><i></i><i></i><i></i><i></i></div>
+        <div class="art-piece piece-four"><i></i><i></i><i></i><i></i></div>
+        <div class="art-piece piece-five"><i></i><i></i><i></i><i></i></div>
+        <span class="art-spark spark-a">✳</span><span class="art-spark spark-b">✦</span>
+        <span class="art-label">STACK<br>YOUR<br>STORY</span>
+      </div>
+      <div class="start-controls"><span>HOW TO PLAY</span><span>← → MOVE</span><span>↑ ROTATE</span><span>↓ DROP</span><span>SPACE HARD DROP</span></div>
+    </section>
+
+    <section class="screen game-screen" id="game-screen" aria-label="Tetris game" hidden>
+      <div class="game-heading">
+        <div><p class="eyebrow">THE BOARD IS YOURS</p><h1>Keep it <span>stacking.</span></h1></div>
+        <button class="text-button" id="back-button" type="button">← Back to start</button>
+      </div>
+      <div class="game-layout">
+        <aside class="stats-column" aria-label="Game statistics">
+          <div class="stat-card score-card"><span class="card-label">SCORE</span><strong id="score">000000</strong><span class="score-caption">Points earned</span></div>
+          <div class="stat-card"><span class="card-label">LEVEL</span><strong id="level">01</strong></div>
+          <div class="stat-card"><span class="card-label">LINES</span><strong id="lines">00</strong></div>
+          <div class="mini-card"><span class="card-label">UP NEXT</span><canvas id="next-canvas" width="120" height="100" aria-label="Next piece"></canvas></div>
+          <button class="secondary-button" id="pause-button" type="button">Ⅱ <span>Pause</span></button>
+        </aside>
+
+        <div class="board-wrap">
+          <div class="board-topline"><span><i class="live-dot"></i> LIVE BOARD</span><span>10 × 20</span></div>
+          <div class="board-frame">
+            <canvas id="board" width="300" height="600" aria-label="Tetris playfield"></canvas>
+            <div class="board-message" id="board-message" hidden>
+              <div class="message-card"><span class="message-icon" id="message-icon">Ⅱ</span><h2 id="message-title">Paused</h2><p id="message-copy">Take a breather. Your board is waiting.</p><button class="primary-button compact" id="overlay-button" type="button">Resume <span aria-hidden="true">↗</span></button></div>
+            </div>
+          </div>
+          <div class="mobile-controls" aria-label="Touch controls">
+            <button type="button" data-action="left" aria-label="Move left">←</button>
+            <button type="button" data-action="down" aria-label="Move down">↓</button>
+            <button type="button" data-action="rotate" aria-label="Rotate">↻</button>
+            <button type="button" data-action="right" aria-label="Move right">→</button>
+            <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
+          </div>
+        </div>
+
+        <aside class="tips-column">
+          <div class="tip-card"><span class="tip-star">✦</span><p class="card-label">A FRIENDLY TIP</p><p>Clear four lines at once for a <strong>Tetris!</strong> It’s worth the wait.</p></div>
+          <div class="key-card"><p class="card-label">CONTROLS</p><div><kbd>←</kbd><kbd>→</kbd><span>Move</span></div><div><kbd>↑</kbd><span>Rotate</span></div><div><kbd>↓</kbd><span>Soft drop</span></div><div><kbd>SPACE</kbd><span>Hard drop</span></div><div><kbd>P</kbd><span>Pause</span></div></div>
+          <button class="restart-button" id="restart-button" type="button">↻ &nbsp; Start over</button>
+        </aside>
+      </div>
+      <footer class="game-footer">ONE PIECE AT A TIME. YOU’VE GOT THIS.</footer>
+    </section>
+  </main>
+</body>
+</html>
